@@ -11,7 +11,7 @@ set -ouex pipefail
 
 # this installs a package from fedora repos
 dnf5 -y copr enable ryanabx/cosmic-epoch
-dnf5 -5 install cosmic-desktop nix
+dnf5 -y install cosmic-desktop nix
 
 # Use a COPR Example:
 #
