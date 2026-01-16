@@ -32,10 +32,18 @@ FROM ghcr.io/ublue-os/base-main:latest
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
-    --mount=type=cache,dst=/var/nix \
     --mount=type=tmpfs,dst=/tmp \
-    /ctx/build.sh
-    
+
+    install -m755 /ctx/build.sh /tmp/build.sh && \
+    install -m755 /ctx/cosmic-integration.sh /tmp/cosmic-integration.sh && \
+    install -m755 /ctx/nix-integration.sh /tmp/nix-integration.sh && \
+
+    install -Dm755 /ctx/scripts/mount-nix-overlay.sh /usr/bin/mount-nix-overlay.sh && \
+
+    bash /tmp/build.sh && \
+    bash /tmp/cosmic-integration.sh && \
+    bash /tmp/nix-integration.sh
+        
 ### LINTING
 ## Verify final image and contents are correct.
 RUN bootc container lint
