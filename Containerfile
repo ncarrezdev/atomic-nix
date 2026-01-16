@@ -32,6 +32,7 @@ FROM ghcr.io/ublue-os/base-main:latest
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
+    --mount=type=cache,dst=/var/nix \
     --mount=type=tmpfs,dst=/tmp \
     /ctx/build.sh
     
